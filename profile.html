@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Profile | MediPredict AI</title>
+
+<link rel="stylesheet" href="css/profile.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="avatar">
+
+<img id="avatar"
+src="https://ui-avatars.com/api/?background=2563eb&color=fff&name=User">
+
+</div>
+
+<h2 id="userName"></h2>
+
+<p id="userEmail"></p>
+
+<hr>
+
+<form id="profileForm">
+
+<label>Name</label>
+
+<input
+id="name"
+required>
+
+<label>Email</label>
+
+<input
+id="email"
+readonly>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password">
+
+<button>
+
+Save Changes
+
+</button>
+
+</form>
+
+<div class="stats">
+
+<div>
+
+<h3 id="predictionCount">0</h3>
+
+<p>Predictions</p>
+
+</div>
+
+<div>
+
+<h3 id="reportCount">0</h3>
+
+<p>Reports</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Doctors | MediPredict AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/doctor.css">
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <i class="fa-solid fa-location-dot"></i>
+    <h1>Nearby Healthcare</h1>
+    <p id="subtitle">AI-matched specialist for your prediction</p>
+  </div>
+
+  <!-- Emergency banner -->
+  <div id="emergencyBanner" class="emergency hidden">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <div>
+      <strong>Possible serious condition</strong>
+      <p>Seek emergency care immediately if symptoms are severe. Call local emergency number.</p>
+    </div>
+  </div>
+
+  <!-- AI specialty card -->
+  <div class="main-card">
+    <div class="avatar"><i class="fa-solid fa-user-md"></i></div>
+    <h2 id="specialtyName">General Physician</h2>
+    <span class="badge" id="diseaseBadge">—</span>
+    <p class="hint" id="adviceText">—</p>
+
+    <div id="specialtySwitch" class="specialty-switch hidden"></div>
+  </div>
+
+  <!-- Find nearby -->
+  <button id="findBtn" class="btn-main">
+    <i class="fa-brands fa-google"></i>
+    Search on Google Maps
+  </button>
+  <button id="googleWebBtn" class="btn-main" style="margin-top:8px;background:#f1f5f9;color:#0f766e">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Google Search (Web)
+  </button>
+  <p class="privacy">We use your location only to find nearby healthcare professionals and hospitals. Your location is never permanently stored without your consent.</p>
+
+  <div id="searchPanel" class="search-panel hidden">
+
+    <!-- Manual location if GPS denied -->
+    <div id="manualBox" class="manual-box hidden">
+      <p class="manual-title">Location unavailable — search manually</p>
+      <div class="manual-row">
+        <input id="manualQuery" type="text" placeholder="City, PIN, area, or hospital name">
+        <button id="manualSearchBtn" type="button"><i class="fa-solid fa-search"></i></button>
+      </div>
+    </div>
+
+    <!-- Radius -->
+    <div class="controls">
+      <label>Radius</label>
+      <select id="radiusSelect">
+        <option value="1000">1 km</option>
+        <option value="2000">2 km</option>
+        <option value="5000" selected>5 km</option>
+        <option value="10000">10 km</option>
+        <option value="20000">20 km</option>
+        <option value="50000">50 km</option>
+      </select>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-row" id="catRow">
+      <button class="cat active" data-cat="healthcare">All Healthcare</button>
+      <button class="cat" data-cat="hospital">Hospitals</button>
+      <button class="cat" data-cat="clinic">Clinics</button>
+      <button class="cat" data-cat="pharmacy">Pharmacies</button>
+      <button class="cat" data-cat="laboratory">Labs</button>
+      <button class="cat" data-cat="emergency">Emergency</button>
+    </div>
+
+    <p id="statusMsg" class="status">Ready</p>
+    <div id="loader" class="loader hidden"><div class="spin"></div> Searching nearby…</div>
+
+    <div id="map" class="map-box"></div>
+
+    <div class="list-head">
+      <span id="resultCount">0 results</span>
+      <select id="sortSelect">
+        <option value="distance">Sort: Distance</option>
+        <option value="name">Sort: Name</option>
+      </select>
+    </div>
+    <div id="placesList" class="places-list"></div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="location.href='result.html'" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Result</button>
+    <button onclick="location.href='dashboard.html'" class="btn-primary"><i class="fa-solid fa-house"></i> Home</button>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div id="detailModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h2 id="mName">—</h2>
+    <p id="mType" class="m-type"></p>
+    <p id="mAddress"></p>
+    <p id="mPhone"></p>
+    <p id="mHours"></p>
+    <p id="mDist"></p>
+    <div class="modal-actions">
+      <a id="mGmaps" target="_blank" class="btn-nav">Google Maps</a>
+      <a id="mApple" target="_blank" class="btn-nav secondary">Apple Maps</a>
+      <button id="mCopy" class="btn-nav secondary">Copy Address</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/geo-config.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>

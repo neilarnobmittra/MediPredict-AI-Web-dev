@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | MediPredict AI</title>
+<link rel="stylesheet" href="css/auth.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+<div class="background">
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+</div>
+
+<div class="container">
+  <div class="login-card">
+    <div class="logo">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h2>MediPredict AI</h2>
+      <p>Welcome back</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="input-box">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email Address" required autocomplete="email">
+      </div>
+      <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+        <i class="fa-solid fa-eye toggle" id="togglePassword"></i>
+      </div>
+      <button type="submit" class="btn">LOGIN</button>
+    </form>
+
+    <p class="switch-auth">
+      Don't have an account?
+      <a href="register.html"><strong>Create Account</strong></a>
+    </p>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="social">
+      <button type="button" class="google" id="googleLogin">
+        <i class="fab fa-google"></i> Google
+      </button>
+         </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

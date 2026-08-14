@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | MediPredict AI</title>
+<link rel="stylesheet" href="css/auth.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+<div class="background">
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+</div>
+
+<div class="container">
+  <div class="login-card">
+    <div class="logo">
+      <i class="fa-solid fa-user-plus"></i>
+      <h2>Create Account</h2>
+      <p>Register with email (no Google needed)</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="input-box">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="name" placeholder="Full Name" required autocomplete="name">
+      </div>
+      <div class="input-box">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email Address" required autocomplete="email">
+      </div>
+      <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password" placeholder="Create Password" required autocomplete="new-password">
+        <i class="fa-solid fa-eye toggle" id="togglePassword"></i>
+      </div>
+      <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
+      </div>
+
+      <p class="hint">Password: min 6 characters, at least 1 letter and 1 number (e.g. Test123)</p>
+
+      <button type="submit" class="btn">CREATE ACCOUNT</button>
+    </form>
+
+    <p class="switch-auth">
+      Already have an account?
+      <a href="login.html"><strong>Login</strong></a>
+    </p>
+
+    <div class="divider"><span>OR optional</span></div>
+
+    <div class="social">
+      <button type="button" class="google" id="googleLogin">
+        <i class="fab fa-google"></i> Google
+      </button>
+      <button type="button" class="apple" id="appleLogin">
+        <i class="fab fa-apple"></i> Apple
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

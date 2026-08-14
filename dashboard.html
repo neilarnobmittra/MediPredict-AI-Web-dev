@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | MediPredict AI</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/toast.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <span>MediPredict AI</span>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="symptoms.html">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <span>Symptom Checker</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="predict.html">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Predict Disease</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="history.html">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="analytics.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="doctor.html">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Doctors</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="profile.html">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="logout">
+
+            <button id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- ========= NAVBAR ========= -->
+
+        <header class="topbar">
+
+            <div class="left">
+
+                <h2>
+
+                    Welcome,
+
+                    <span id="userName">
+
+                        User
+
+                    </span>
+
+                    👋
+
+                </h2>
+
+                <p>
+
+                    MediPredict AI Dashboard
+
+                </p>
+
+            </div>
+
+            <div class="right">
+
+                <div class="search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search...">
+
+                </div>
+
+                <button class="icon-btn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+                <button
+                    class="icon-btn"
+                    onclick="toggleTheme()">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <div class="profile">
+
+                    <img
+                    id="profileImage"
+                    src="https://ui-avatars.com/api/?background=2563eb&color=fff&name=User">
+
+                    <div>
+
+                        <h4 id="profileName">
+
+                            User
+
+                        </h4>
+
+                        <small>
+
+                            Patient
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ========= PAGE CONTENT STARTS HERE ========= -->
+
+        <section id="dashboardContent">
+<!-- ================= Statistics Cards ================= -->
+
+<div class="stats-grid">
+
+    <div class="card stat-card">
+
+        <div class="card-icon blue">
+            <i class="fa-solid fa-notes-medical"></i>
+        </div>
+
+        <div class="card-info">
+
+            <h2 class="counter" data-target="128">0</h2>
+
+            <p>Total Predictions</p>
+
+        </div>
+
+    </div>
+
+    <div class="card stat-card">
+
+        <div class="card-icon green">
+            <i class="fa-solid fa-heart-circle-check"></i>
+        </div>
+
+        <div class="card-info">
+
+            <h2 class="counter" data-target="96">0</h2>
+
+            <p>Low Risk Cases</p>
+
+        </div>
+
+    </div>
+
+    <div class="card stat-card">
+
+        <div class="card-icon orange">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <div class="card-info">
+
+            <h2 class="counter" data-target="32">0</h2>
+
+            <p>High Risk Cases</p>
+
+        </div>
+
+    </div>
+
+    <div class="card stat-card">
+
+        <div class="card-icon purple">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <div class="card-info">
+
+            <h2>96%</h2>
+
+            <p>AI Accuracy</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= Quick Actions ================= -->
+
+<h2 class="section-title">
+
+Quick Actions
+
+</h2>
+
+<div class="quick-actions">
+    <a href="symptoms.html" class="action-card">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h3>Symptom Checker</h3>
+        <p>Top 5 disease prediction by ML</p>
+    </a>
+    <a href="quick-actions.html" class="action-card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Quick Checks</h3>
+        <p>Fever, cough, heart, diabetes...</p>
+    </a>
+    <a href="predict.html" class="action-card">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h3>Save Vitals</h3>
+        <p>Heart rate, SpO2, BP, temperature…</p>
+    </a>
+    <a href="doctor.html" class="action-card">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h3>Find Doctor</h3>
+        <p>Specialists + Google Maps</p>
+    </a>
+</div>
+
+
+<!-- ================= Charts Start ================= -->
+<div class="charts-grid">
+  <div class="chart-card">
+    <h3><i class="fa-solid fa-chart-line"></i> Prediction Trend</h3>
+    <canvas id="predictionChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3><i class="fa-solid fa-pie-chart"></i> Disease Distribution</h3>
+    <canvas id="diseaseChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3><i class="fa-solid fa-chart-pie"></i> Risk Levels</h3>
+    <canvas id="riskChart"></canvas>
+  </div>
+</div>
+
+<!-- ================= Recent Predictions ================= -->
+<h2 class="section-title">Recent Predictions</h2>
+<div class="card table-card">
+  <table class="prediction-table">
+    <thead>
+      <tr>
+        <th>Disease</th>
+        <th>Confidence</th>
+        <th>Risk</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="recentPredictions">
+      <tr><td colspan="5" style="text-align:center">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer class="dashboard-footer">
+  <p>MediPredict AI · Educational use only · Not a medical diagnosis</p>
+</footer>
+
+</div><!-- main-content -->
+</div><!-- layout -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/history-store.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("menuToggle");
+  var side = document.querySelector(".sidebar");
+  var overlay = document.getElementById("sidebarOverlay");
+  function close(){ if(side) side.classList.remove("open"); if(overlay) overlay.classList.remove("show"); }
+  function open(){ if(side) side.classList.add("open"); if(overlay) overlay.classList.add("show"); }
+  if(btn) btn.addEventListener("click", function(){
+    if(side && side.classList.contains("open")) close(); else open();
+  });
+  if(overlay) overlay.addEventListener("click", close);
+})();
+</script>
+</body>
+</html>

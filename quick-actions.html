@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Health Checks | MediPredict AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(160deg,#f0fdfa,#ecfeff);min-height:100vh;padding:28px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.back{width:42px;height:42px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#0d9488;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+h1{font-size:22px;color:#134e4a}
+p.sub{color:#64748b;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:20px;cursor:pointer;transition:.25s;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(13,148,136,.15);border-color:#0d9488}
+.card i{font-size:28px;color:#0d9488;margin-bottom:10px}
+.card h3{font-size:14px;margin-bottom:4px;color:#134e4a}
+.card p{font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+    <div>
+      <h1>Quick Health Checks</h1>
+      <p class="sub">Pre-focused symptom checkers powered by ML</p>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const actions = [
+  {title:"Fever Checker", icon:"fa-temperature-high", symptoms:["fever","chills","body_ache","headache","fatigue"]},
+  {title:"Cough Checker", icon:"fa-head-side-cough", symptoms:["cough","sore_throat","runny_nose","fever","shortness_of_breath"]},
+  {title:"Headache Checker", icon:"fa-head-side-virus", symptoms:["headache","nausea","dizziness","blurred_vision","vomiting"]},
+  {title:"Chest Pain Checker", icon:"fa-heart-pulse", symptoms:["chest_pain","shortness_of_breath","palpitations","sweating","dizziness"]},
+  {title:"Diabetes Risk", icon:"fa-droplet", symptoms:["increased_thirst","frequent_urination","fatigue","blurred_vision","weight_loss"]},
+  {title:"Heart Disease Risk", icon:"fa-heart", symptoms:["chest_pain","shortness_of_breath","palpitations","fatigue","dizziness"]},
+  {title:"Breathing Difficulty", icon:"fa-lungs", symptoms:["shortness_of_breath","wheezing","cough","chest_pain"]},
+  {title:"Digestive Problems", icon:"fa-stomach", symptoms:["abdominal_pain","nausea","vomiting","diarrhea","heartburn"]},
+  {title:"Mental Health", icon:"fa-brain", symptoms:["anxiety","depression_mood","insomnia","fatigue","palpitations"]},
+  {title:"Skin Problems", icon:"fa-hand-dots", symptoms:["skin_rash","itching","swelling"]},
+  {title:"Urinary Problems", icon:"fa-toilet", symptoms:["burning_urination","frequent_urination","blood_in_urine","abdominal_pain"]},
+  {title:"Full Symptom Checker", icon:"fa-stethoscope", symptoms:[]}
+];
+const grid = document.getElementById("grid");
+actions.forEach(a => {
+  const el = document.createElement("a");
+  el.className = "card";
+  el.href = "symptoms.html";
+  el.onclick = () => {
+    if (a.symptoms.length) localStorage.setItem("preselectSymptoms", JSON.stringify(a.symptoms));
+    else localStorage.removeItem("preselectSymptoms");
+  };
+  el.innerHTML = `<i class="fa-solid ${a.icon}"></i><h3>${a.title}</h3><p>AI-powered check</p>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>

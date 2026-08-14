@@ -1,0 +1,66 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  min-height:100vh;
+  background:linear-gradient(160deg,#f0fdfa 0%,#ecfeff 50%,#f8fafc 100%);
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:20px 12px 40px;
+}
+.container{width:100%;max-width:520px}
+.card{
+  background:#fff;padding:28px 20px;border-radius:20px;text-align:center;
+  box-shadow:0 20px 40px rgba(13,148,136,0.12);border:1px solid #ccfbf1;
+}
+.card h1{font-size:20px;color:#134e4a;margin-bottom:8px}
+.card h1 i{color:#0d9488}
+.circle{
+  width:150px;height:150px;margin:20px auto;border-radius:50%;
+  background:conic-gradient(#e5e7eb 0deg,#e5e7eb 360deg);
+  display:flex;justify-content:center;align-items:center;transition:background .5s;
+}
+.inside{
+  width:115px;height:115px;background:#fff;border-radius:50%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.inside h2{font-size:24px;color:#134e4a}
+.inside p{font-size:12px;color:#64748b}
+#diseaseName{font-size:20px;color:#0f766e;margin:6px 0}
+.badge{
+  display:inline-block;margin-top:8px;padding:7px 22px;border-radius:30px;
+  font-weight:600;background:#16a34a;color:#fff;font-size:13px;
+}
+.recommendation{
+  margin-top:20px;padding:14px;background:#f0fdfa;border-radius:12px;
+  text-align:left;border:1px solid #ccfbf1;
+}
+.recommendation h3{color:#0d9488;font-size:14px;margin-bottom:6px}
+.recommendation p{color:#334155;font-size:13px;line-height:1.5;margin-bottom:4px}
+.top5-section{margin-top:18px;text-align:left}
+.top5-section h3{font-size:14px;color:#0f766e;margin-bottom:10px}
+.top5-item{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  padding:10px 12px;margin-bottom:8px;font-size:13px;
+}
+.top5-item.rank1{border-color:#0d9488;background:#f0fdfa}
+.top5-head{display:flex;justify-content:space-between;font-weight:600;color:#134e4a}
+.bar{height:6px;background:#e2e8f0;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#0d9488;border-radius:4px}
+.disclaimer{
+  margin-top:16px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;
+  border-radius:10px;font-size:11px;color:#9a3412;line-height:1.45;text-align:left;
+}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.buttons button{
+  flex:1 1 calc(50% - 8px);min-width:120px;padding:12px 10px;border:none;
+  border-radius:11px;cursor:pointer;background:#0d9488;color:#fff;
+  font-size:12.5px;font-weight:600;
+}
+.buttons button.btn-doctor{flex:1 1 100%;background:linear-gradient(135deg,#0d9488,#0f766e)}
+.buttons button.btn-secondary{background:#f1f5f9;color:#334155}
+.buttons button:hover{opacity:.92}
+.hidden{display:none}
+@media(max-width:400px){
+  .card{padding:20px 14px}
+  .circle{width:130px;height:130px}
+  .inside{width:100px;height:100px}
+  .buttons button{flex:1 1 100%}
+}

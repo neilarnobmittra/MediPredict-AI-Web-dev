@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Settings | MediPredict AI</title>
+
+<link rel="stylesheet"
+href="css/settings.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>
+
+<i class="fa-solid fa-gear"></i>
+
+Settings
+
+</h1>
+
+<div class="setting">
+
+<label>
+
+Dark Mode
+
+</label>
+
+<input
+type="checkbox"
+id="darkMode">
+
+</div>
+
+<div class="setting">
+
+<label>
+
+Notifications
+
+</label>
+
+<input
+type="checkbox"
+id="notify">
+
+</div>
+
+<hr>
+
+<button id="clearHistory">
+
+Clear Prediction History
+
+</button>
+
+<button id="resetApp">
+
+Reset Application
+
+</button>
+
+<button id="logout">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/api.js"></script>
+<script src="js/settings.js"></script>
+
+</body>
+
+</html>

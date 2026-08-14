@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Prediction History | MediPredict AI</title>
+
+<link rel="stylesheet" href="css/history.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Prediction History
+
+</h1>
+
+<div class="toolbar">
+
+<input
+type="text"
+id="search"
+placeholder="Search Disease...">
+
+<button id="deleteAll">
+
+Delete All
+
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Disease</th>
+
+<th>Confidence</th>
+
+<th>Risk</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyBody">
+
+</tbody>
+
+</table>
+
+<div class="buttons">
+
+<button onclick="location.href='dashboard.html'">
+
+Dashboard
+
+</button>
+<button id="exportCSV">
+
+<i class="fa-solid fa-file-csv"></i>
+
+Export CSV
+
+</button>
+
+<button onclick="location.href='predict.html'">
+
+New Prediction
+
+</button>
+
+</div>
+
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/history-store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/history.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+.dark{
+background:#0f172a;
+color:white;
+}
+
+.dark .card{
+background:#1e293b;
+color:white;
+}
+
+.dark input,
+.dark select{
+background:#334155;
+color:white;
+}
+
+.dark table{
+color:white;
+}

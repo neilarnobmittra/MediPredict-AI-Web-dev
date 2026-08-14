@@ -1,0 +1,149 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#eef4fb;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.card{
+
+width:500px;
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+h1{
+
+margin-bottom:10px;
+
+color:#2563eb;
+
+}
+
+p{
+
+margin-bottom:25px;
+
+color:#666;
+
+}
+
+label{
+
+display:block;
+
+margin-top:18px;
+
+font-weight:500;
+
+}
+
+input,
+select{
+
+width:100%;
+
+padding:14px;
+
+margin-top:8px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+}
+
+button{
+
+margin-top:30px;
+
+width:100%;
+
+padding:15px;
+
+background:#2563eb;
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+#loader{
+
+display:none;
+
+text-align:center;
+
+margin-top:25px;
+
+}
+
+.spinner{
+
+width:60px;
+
+height:60px;
+
+border:6px solid #ddd;
+
+border-top:6px solid #2563eb;
+
+border-radius:50%;
+
+margin:auto;
+
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
+.form-row label{display:block;font-size:12px;color:#64748b;margin-bottom:4px;margin-top:10px}
+.form-row input{width:100%;padding:11px 12px;border:1px solid #ccfbf1;border-radius:10px;font-size:14px}
+.opt{font-size:10px;color:#94a3b8;font-weight:400}
+.bmi-line{margin:12px 0;font-size:14px;color:#0f766e}
+.saved-box{margin-top:16px;padding:16px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;text-align:center}
+.saved-box h3{color:#0d9488;margin-bottom:8px}
+.saved-box .hint{font-size:12px;color:#64748b;margin:6px 0 12px}
+.saved-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.saved-actions a{padding:10px 14px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600}
+.loader{text-align:center;margin-top:12px}
+.spinner{width:36px;height:36px;border:3px solid #ccfbf1;border-top-color:#0d9488;border-radius:50%;margin:0 auto 8px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}

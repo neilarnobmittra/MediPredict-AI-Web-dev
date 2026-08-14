@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result | MediPredict AI</title>
+<link rel="stylesheet" href="css/result.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1><i class="fa-solid fa-brain"></i> Prediction Result</h1>
+
+    <div class="circle">
+      <div class="inside">
+        <h2 id="confidence">0%</h2>
+        <p>Confidence</p>
+      </div>
+    </div>
+
+    <h2 id="diseaseName">Disease</h2>
+    <div id="riskBadge" class="badge">Risk</div>
+
+    <div class="recommendation">
+      <h3><i class="fa-solid fa-user-doctor"></i> Specialist & Advice</h3>
+      <p id="specialistLine"></p>
+      <p id="recommendationText"></p>
+    </div>
+
+    <div id="top5Section" class="top5-section hidden">
+      <h3>Top Predictions</h3>
+      <div id="top5List"></div>
+    </div>
+
+    <div id="disclaimer" class="disclaimer"></div>
+
+    <div class="buttons">
+      <button onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+      <button id="downloadBtn"><i class="fa-solid fa-download"></i> PDF</button>
+      <button onclick="location.href='doctor.html'" class="btn-doctor">
+        <i class="fa-solid fa-location-dot"></i> Find Nearby Doctors
+      </button>
+      <button onclick="location.href='symptoms.html'" class="btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> New Check
+      </button>
+      <button onclick="location.href='dashboard.html'" class="btn-secondary">
+        <i class="fa-solid fa-house"></i> Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

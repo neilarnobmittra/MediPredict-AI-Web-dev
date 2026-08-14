@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics | MediPredict AI</title>
+
+<link rel="stylesheet" href="css/analytics.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Analytics Dashboard
+
+</h1>
+
+<a href="dashboard.html" class="home">
+
+Dashboard
+
+</a>
+
+</header>
+
+<div class="cards">
+
+<div class="card">
+
+<h2 id="totalPredictions">0</h2>
+
+<p>Total Predictions</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="healthyCount">0</h2>
+
+<p>Low Risk Cases</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="riskCount">0</h2>
+
+<p>Medium/High Risk</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="accuracy">96%</h2>
+
+<p>AI Accuracy</p>
+
+</div>
+
+</div>
+
+<div class="charts">
+
+<div class="chart">
+
+<canvas id="diseaseChart"></canvas>
+
+</div>
+
+<div class="chart">
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="charts">
+
+<div class="chart">
+
+<canvas id="weeklyChart"></canvas>
+
+</div>
+
+<div class="chart">
+
+<canvas id="confidenceChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/api.js"></script>
+<script src="js/analytics.js"></script>
+
+</body>
+
+</html>
