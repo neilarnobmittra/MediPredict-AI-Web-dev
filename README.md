@@ -139,4 +139,6 @@ https://github.com/neilarnobmittra/MediPredict-AI-Web-dev
 
 The vision of MediPredict AI is to explore how **Artificial Intelligence, web technologies, and mobile applications** can work together to create more accessible, intelligent, and user-friendly healthcare solutions.
 
-**MediPredict AI Android represents the mobile evolution of the original MediPredict AI web platform, bringing the project closer to users through the power and accessibility of Android smartphones.**
+**MediPredict AI Android represents the mobile evolution of the original MediPredict AI web platform, bringing the project closer to users through the power and accessibility of Android smartphones.
+also I want thanks to my friend @rahul12yadav95**
+
